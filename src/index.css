@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* COLORS */
+  --color-my-white: hsl(0, 0%, 100%);
+  --color-my-green-200: hsl(148, 38%, 91%);
+  --color-my-green-600: hsl(169, 82%, 27%);
+  --color-my-red: hsl(0, 66%, 54%);
+  --color-my-grey-500: hsl(186, 15%, 59%);
+  --color-my-grey-900: hsl(187, 24%, 22%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Karla", sans-serif;
+  background-color: hsl(148, 38%, 91%);
+}
+
+img {
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
