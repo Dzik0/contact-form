@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type FormContainerProps = {
   children: ReactNode;
-  handleData: (formData: FormData) => void;
+  handleData: () => void;
 };
 
 export default function FormContainer({
@@ -10,7 +10,15 @@ export default function FormContainer({
   handleData,
 }: FormContainerProps) {
   return (
-    <form action={handleData} className="flex flex-col gap-6">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        console.log(Object.fromEntries(formData));
+        handleData();
+      }}
+      className="flex flex-col gap-6"
+    >
       {children}
     </form>
   );

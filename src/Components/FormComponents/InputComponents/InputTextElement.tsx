@@ -5,6 +5,8 @@ type InputTextElementProps = {
   name: string;
   type: "text" | "email";
   error?: boolean;
+  onChange: (e: any) => void;
+  value: string;
 };
 
 export default function InputTextElement({
@@ -12,6 +14,8 @@ export default function InputTextElement({
   name,
   type,
   error,
+  value,
+  onChange,
 }: InputTextElementProps) {
   return (
     <div className="flex flex-col gap-1">
@@ -23,6 +27,8 @@ export default function InputTextElement({
         type={type}
         name={name}
         id={name}
+        onChange={onChange}
+        value={value}
       />
       {error && <p className="text-my-red text-xs">This field is required!</p>}
     </div>
