@@ -10,8 +10,8 @@ export default function RadioElementContainer({
   error,
 }: RadioElementContainerProps) {
   return (
-    <div className="flex flex-col gap-3">
-      {children}
+    <div>
+      <div className="mb-2 flex flex-col gap-3 md:flex-row">{children}</div>
       {error && <p className="text-my-red text-xs">{error}</p>}
     </div>
   );

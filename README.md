@@ -1,101 +1,107 @@
-import ButtonElement from "./FormComponents/InputComponents/ButtonElement";
-import FieldSetElement from "./FormComponents/FieldsetComponents/FieldSetElement";
-import InputRadioElement from "./FormComponents/InputComponents/InputRadioElement";
-import InputTextElement from "./FormComponents/InputComponents/InputTextElement";
-import LegendComponent from "./FormComponents/FieldsetComponents/LegendComponent";
-import TextAreaElement from "./FormComponents/InputComponents/TextAreaElement";
-import InputTextContainer from "./FormComponents/Containers/InputTextContainer";
-import RadioElementContainer from "./FormComponents/Containers/RadioElementContainer";
-import FormContainer from "./FormComponents/Containers/FormContainer";
-import InputCheckboxElement from "./FormComponents/InputComponents/InputCheckboxElement";
-import { useState } from "react";
+# 📬 Contact Form Component
 
-type ErrorState = {
-firstname?: boolean;
-lastname?: boolean;
-email?: boolean;
-terms?: boolean;
-};
+A reusable and accessible **React** contact form component with input validation and submission feedback.  
+Built with modular components to handle text inputs, radio buttons, checkboxes, and textarea, featuring real-time validation and customized error messages.
 
-export default function ContactForm() {
-const [error, setError] = useState<ErrorState>({});
+---
 
-function handleData(formData: FormData) {
-const data = Object.fromEntries(formData);
-const terms = formData.get("terms");
-console.log(terms);
+## 📸 Preview
 
-    const newErrors: { [key: string]: boolean } = {};
+![Contact Form Screenshot](/screenshot.jpg)
 
-    /*     if (!data.firstname || data.firstname === "") {
-      newErrors.firstname = true;
-    }
-    if (!data.lastname || data.lastname === "") {
-      newErrors.lastname = true;
-    }
-    if (!data.email || data.email === "") {
-      newErrors.email = true;
-    } */
+LIVE: [https://dzik0.github.io/contact-form](https://dzik0.github.io/contact-form)
 
-    if (terms === null) {
-      newErrors.terms = true;
-    }
+---
 
-    const hasErrors = Object.keys(newErrors).length > 0;
+## 🚀 Features
 
-    if (hasErrors) {
-      setError(newErrors);
-      return;
-    }
+- ✅ **Validation for required fields**: First name, last name, email, query type, and terms acceptance.
+- 🔍 **Email format validation** to ensure proper user input.
+- 🎯 **Customizable query type selection** via radio buttons.
+- 📝 **Flexible message input area** with textarea support.
+- ☑️ **Consent checkbox** with validation.
+- 🎉 Displays confirmation message upon successful submission.
+- 💡 Modular, easily maintainable component structure.
 
-    setError({});
+---
 
-    console.log("Data is legit:", data);
+## 🛠️ Tech Stack
 
-}
+- React (Functional Components & Hooks)
+- TypeScript
+- Tailwind CSS (utility-first styling)
 
-console.log(error);
+---
 
-return (
-<div className="flex flex-col gap-8 rounded-md bg-white p-5">
-<h1 className="text-2xl font-semibold">Contact Us</h1>
-<FormContainer handleData={handleData}>
-<InputTextContainer>
-<InputTextElement
-            name="firstname"
-            type="text"
-            error={error.firstname}
-          >
-First name
-</InputTextElement>
-<InputTextElement name="lastname" type="text" error={error.lastname}>
-Last name
-</InputTextElement>
-</InputTextContainer>
-<InputTextElement name="email" type="email" error={error.email}>
-Email address
-</InputTextElement>
-<FieldSetElement>
-<LegendComponent>Query Type</LegendComponent>
-<RadioElementContainer>
-<InputRadioElement name="query" id="general">
-General Enquiry
-</InputRadioElement>
-<InputRadioElement name="query" id="support">
-Support Request
-</InputRadioElement>
-</RadioElementContainer>
-</FieldSetElement>
+## 📁 Component Structure
 
-        <TextAreaElement name="msg">Message</TextAreaElement>
+```
+src/
+├── FormComponents/
+│   ├── InputComponents/
+│   │   ├── ButtonElement.tsx
+│   │   ├── InputRadioElement.tsx
+│   │   ├── InputTextElement.tsx
+│   │   ├── InputCheckboxElement.tsx
+│   │   └── TextAreaElement.tsx
+│   ├── FieldsetComponents/
+│   │   ├── FieldSetElement.tsx
+│   │   └── LegendComponent.tsx
+│   ├── Containers/
+│   │   ├── FormContainer.tsx
+│   │   ├── InputTextContainer.tsx
+│   │   └── RadioElementContainer.tsx
+├── ContactForm.tsx
+```
 
-        <InputCheckboxElement name="terms" error={error.terms}>
-          I consent to being contacted by the team
-        </InputCheckboxElement>
+---
 
-        <ButtonElement>Submit</ButtonElement>
-      </FormContainer>
-    </div>
+## 🧠 How It Works
 
-);
-}
+- Uses React state to track input values and errors.
+- Updates state on user input, including checkbox handling.
+- Performs validation on submission, setting and displaying error messages for invalid inputs.
+- If no errors, shows a friendly success message and logs the submitted data.
+
+---
+
+## 📦 Usage
+
+To use in your React project:
+
+1. Copy the `ContactForm` component and dependent subcomponents.
+2. Import `ContactForm` and render it wherever needed.
+3. Customize styles or extend validation logic as desired.
+
+---
+
+## 📦 Getting Started
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Dzik0/contact-form.git
+cd contact-form
+```
+
+2. Install dependencies and start the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## 👨‍💻 Author
+
+**Dzik0**  
+GitHub: [https://github.com/Dzik0](https://github.com/Dzik0)
+
+---
+
+## 📝 License
+
+Open source under the [MIT License](LICENSE).
+
+---

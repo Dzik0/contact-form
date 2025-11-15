@@ -11,7 +11,9 @@ export default function TextAreaElement({
 }: TextAreaElementProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name}>{children} *</label>
+      <label htmlFor={name}>
+        {children} <span className="text-green-600">*</span>
+      </label>
       <textarea
         name={name}
         id={name}

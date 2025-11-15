@@ -7,5 +7,5 @@ type InputTextContainerProps = {
 export default function InputTextContainer({
   children,
 }: InputTextContainerProps) {
-  return <div className="flex flex-col gap-6">{children}</div>;
+  return <div className="flex flex-col gap-6 md:flex-row">{children}</div>;
 }

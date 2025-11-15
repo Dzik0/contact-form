@@ -28,6 +28,7 @@ type Inputs = {
 };
 
 export default function ContactForm() {
+  const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [inputs, setInputs] = useState<Inputs>({
     firstname: "",
@@ -55,6 +56,7 @@ export default function ContactForm() {
   function handleData() {
     const data = inputs;
 
+    //VALIDATION
     const newErrors: { [key: string]: string } = {};
 
     if (!inputs.firstname || inputs.firstname === "") {
@@ -90,10 +92,11 @@ export default function ContactForm() {
     setErrors({});
 
     console.log("Data is legit:", data);
+    setSent(true);
   }
 
   return (
-    <div className="flex flex-col gap-8 rounded-md bg-white p-5">
+    <div className="flex flex-col gap-8 rounded-md bg-white p-5 md:w-[900px] md:p-10">
       <h1 className="text-2xl font-semibold">Contact Us</h1>
       <FormContainer handleData={handleData}>
         <InputTextContainer>
@@ -158,11 +161,14 @@ export default function ContactForm() {
           I consent to being contacted by the team
         </InputCheckboxElement>
 
-        <ButtonElement>Submit</ButtonElement>
+        {!sent && <ButtonElement>Submit</ButtonElement>}
       </FormContainer>
+      {sent && (
+        <p className="text-my-green-600 text-center text-xl font-bold">
+          Thank you for contacting us! We will get back to you as soon as
+          possible.
+        </p>
+      )}
     </div>
   );
 }
-
-//MAKE VALIDATION MORE ELEGANT
-//PC VERSION

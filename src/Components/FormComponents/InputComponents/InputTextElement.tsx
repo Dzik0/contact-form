@@ -18,7 +18,7 @@ export default function InputTextElement({
   onChange,
 }: InputTextElementProps) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 md:basis-1/2">
       <label htmlFor={name} className="text-my-grey-900">
         {children} <span className="text-green-600">*</span>
       </label>

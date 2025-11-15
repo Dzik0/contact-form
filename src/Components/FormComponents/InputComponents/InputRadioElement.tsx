@@ -18,7 +18,7 @@ export default function InputRadioElement({
   const checked = selectedValue === id;
 
   return (
-    <div className="relative">
+    <div className="relative md:basis-1/2">
       <input
         type="radio"
         name={name}
