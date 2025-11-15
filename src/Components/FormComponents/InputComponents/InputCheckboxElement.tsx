@@ -4,7 +4,7 @@ import check from "/icon-checkbox-check.svg";
 type InputCheckboxElementProps = {
   children: ReactNode;
   name: string;
-  error?: boolean;
+  error?: string;
   onChange: (e: any) => void;
   selectedValue: boolean;
 };
@@ -35,7 +35,7 @@ export default function InputCheckboxElement({
           <span className="ml-2 text-green-600">*</span>
         </label>
       </div>
-      {error && <p className="text-my-red text-xs">This field is required!</p>}
+      {error && <p className="text-my-red text-xs">{error}</p>}
     </div>
   );
 }

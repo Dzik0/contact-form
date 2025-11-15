@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type RadioElementContainerProps = {
   children: ReactNode;
-  error?: boolean;
+  error?: string;
 };
 
 export default function RadioElementContainer({
@@ -12,7 +12,7 @@ export default function RadioElementContainer({
   return (
     <div className="flex flex-col gap-3">
       {children}
-      {error && <p className="text-my-red text-xs">This field is required!</p>}
+      {error && <p className="text-my-red text-xs">{error}</p>}
     </div>
   );
 }

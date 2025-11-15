@@ -11,11 +11,11 @@ import InputCheckboxElement from "./FormComponents/InputComponents/InputCheckbox
 import { useState } from "react";
 
 type Errors = {
-  firstname?: boolean;
-  lastname?: boolean;
-  email?: boolean;
-  query?: boolean;
-  terms?: boolean;
+  firstname?: string;
+  lastname?: string;
+  email?: string;
+  query?: string;
+  terms?: string;
 };
 
 type Inputs = {
@@ -55,26 +55,28 @@ export default function ContactForm() {
   function handleData() {
     const data = inputs;
 
-    const newErrors: { [key: string]: boolean } = {};
+    const newErrors: { [key: string]: string } = {};
 
     if (!inputs.firstname || inputs.firstname === "") {
-      newErrors.firstname = true;
+      newErrors.firstname = "First name is required";
     }
 
     if (!inputs.lastname || inputs.lastname === "") {
-      newErrors.lastname = true;
+      newErrors.lastname = "Last name is required";
     }
 
     if (!inputs.email || inputs.email === "") {
-      newErrors.email = true;
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(inputs.email)) {
+      newErrors.email = "Email format is incorrect";
     }
 
-    if (!inputs.query || inputs.query === "") {
-      newErrors.query = true;
+    if (!inputs.query) {
+      newErrors.query = "This field is required";
     }
 
     if (!inputs.terms) {
-      newErrors.terms = true;
+      newErrors.terms = "Please accent the terms";
     }
 
     const hasErrors = Object.keys(newErrors).length > 0;
@@ -161,3 +163,6 @@ export default function ContactForm() {
     </div>
   );
 }
+
+//MAKE VALIDATION MORE ELEGANT
+//PC VERSION

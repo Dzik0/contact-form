@@ -4,7 +4,7 @@ type InputTextElementProps = {
   children: ReactNode;
   name: string;
   type: "text" | "email";
-  error?: boolean;
+  error?: string;
   onChange: (e: any) => void;
   value: string;
 };
@@ -30,7 +30,7 @@ export default function InputTextElement({
         onChange={onChange}
         value={value}
       />
-      {error && <p className="text-my-red text-xs">This field is required!</p>}
+      {error && <p className="text-my-red text-xs">{error}</p>}
     </div>
   );
 }
