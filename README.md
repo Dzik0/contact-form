@@ -9,7 +9,7 @@ Built with modular components to handle text inputs, radio buttons, checkboxes, 
 
 ![Contact Form Screenshot](/screenshot.jpg)
 
-LIVE: [https://dzik0.github.io/contact-form](https://dzik0.github.io/contact-form)
+LIVE: [https://p-glazowski.github.io/contact-form](https://p-glazowski.github.io/contact-form)
 
 ---
 
@@ -80,7 +80,7 @@ To use in your React project:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Dzik0/contact-form.git
+git clone https://github.com/p-glazowski/contact-form.git
 cd contact-form
 ```
 
@@ -95,8 +95,7 @@ npm run dev
 
 ## 👨‍💻 Author
 
-**Dzik0**  
-GitHub: [https://github.com/Dzik0](https://github.com/Dzik0)
+**Piotr Głazowski**  
 
 ---
 
